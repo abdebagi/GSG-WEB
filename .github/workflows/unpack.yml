@@ -1,0 +1,13 @@
+name: Unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -oq upload.zip && rm upload.zip
+          git config user.name gh && git config user.email gh@users.noreply.github.com
+          git add -A && git commit -m "Add app" && git push
