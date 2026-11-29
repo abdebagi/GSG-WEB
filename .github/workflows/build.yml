@@ -5,16 +5,18 @@ permissions:
   pages: write
   id-token: write
 jobs:
-    web:
+  web:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Prepare site
+        run: |
           mkdir _site
           cp index.html style.css geo.js app.js sw.js manifest.webmanifest icon.svg icon.png _site/
           cp -r leaflet _site/
       - uses: actions/upload-pages-artifact@v3
-        with: { path: _site }
+        with:
+          path: _site
   deploy:
     needs: web
     runs-on: ubuntu-latest
@@ -29,7 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with:
+          node-version: 20
       - run: npm install
       - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
