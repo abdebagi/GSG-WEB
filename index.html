@@ -1,0 +1,7 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GeoSurfer PRO</title><meta name="theme-color" content="#0f1720"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="leaflet/leaflet.css"><link rel="stylesheet" href="style.css"></head><body>
+<div id="m"></div>
+<div id="p"><nav><button data-t="g" class="on">الإحداثيات</button><button data-t="s">Sentinel-2</button><button data-t="l">النقاط</button></nav>
+<section id="g" class="tab on"><div class="row"><input id="q" dir="ltr" placeholder="25.2048, 55.2708  أو  25°12'17&quot;N 55°16'15&quot;E"><button id="go">اذهب</button></div><div class="row"><button id="sv">حفظ النقطة المحددة</button></div><p id="info" dir="ltr">انقر على الخريطة لعرض الإحداثيات</p></section>
+<section id="s" class="tab"><div class="row"><label>من <input type="date" id="d1"></label><label>إلى <input type="date" id="d2"></label></div><div class="row"><label>الغيوم أقل من <input type="number" id="cc" value="30" min="0" max="100">%</label><button id="sb">ابحث في إطار الخريطة</button></div><ul id="res"></ul></section>
+<section id="l" class="tab"><div class="row"><button id="xg">GeoJSON</button><button id="xc">CSV</button></div><ul id="plist"></ul></section></div>
+<script src="leaflet/leaflet.js"></script><script src="geo.js"></script><script src="app.js"></script></body></html>

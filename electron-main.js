@@ -1,0 +1,3 @@
+const {app,BrowserWindow}=require('electron');
+app.whenReady().then(()=>{const w=new BrowserWindow({width:1200,height:800,autoHideMenuBar:true,icon:__dirname+'/icon.png'});w.loadFile('index.html')});
+app.on('window-all-closed',()=>app.quit());
