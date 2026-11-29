@@ -5,9 +5,8 @@ permissions:
   pages: write
   id-token: write
 jobs:
-  web:
+    web:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -16,7 +15,15 @@ jobs:
           cp -r leaflet _site/
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
-      - uses: actions/deploy-pages@v4
+  deploy:
+    needs: web
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4
   win:
     runs-on: windows-latest
     steps:
